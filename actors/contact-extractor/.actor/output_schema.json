@@ -1,0 +1,8 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Contact extractor output",
+  "description": "One row per website.",
+  "properties": {
+    "results": { "type": "string", "title": "Websites", "description": "Emails, phone numbers, social profiles and pages checked per website.", "template": "{{links.apiDefaultDatasetUrl}}/items" }
+  }
+}

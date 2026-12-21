@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "name": "website-contact-extractor",
+  "title": "Website Contact Details Extractor (Emails, Phones, Socials)",
+  "description": "Give it a list of company websites and get the public business emails, phone numbers and social media profiles each one lists, from the home page and its contact and about pages.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Websites",
+          "transformation": { "fields": ["domain", "emails", "phones", "socials", "found", "error"] },
+          "display": { "component": "table" }
+        }
+      }
+    }
+  }
+}

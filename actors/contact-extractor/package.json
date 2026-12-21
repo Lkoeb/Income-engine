@@ -1,0 +1,9 @@
+{
+  "name": "website-contact-extractor",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Find public business emails, phone numbers and social profiles on company websites.",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js", "test": "node --test test/*.test.js" },
+  "dependencies": { "apify": "^3.2.0", "crawlee": "^3.11.0", "cheerio": "^1.0.0" }
+}
