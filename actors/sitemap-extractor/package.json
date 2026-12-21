@@ -1,0 +1,9 @@
+{
+  "name": "sitemap-url-extractor",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Find a website's sitemaps and export every URL with lastmod, priority and images.",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js", "test": "node --test test/*.test.js" },
+  "dependencies": { "apify": "^3.2.0", "fast-xml-parser": "^4.5.0" }
+}

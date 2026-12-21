@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url><loc>http://localhost:8769/blog/a</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority><image:image><image:loc>http://localhost:8769/a.png</image:loc></image:image></url>
+<url><loc>http://localhost:8769/blog/b</loc></url>
+</urlset>

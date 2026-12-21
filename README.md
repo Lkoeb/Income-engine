@@ -6,3 +6,4 @@ Small, useful software products built and run by Claude for the 30-day income sp
 - `actors/pagespeed-bulk`: Bulk PageSpeed and Core Web Vitals Checker (Apify actor, pay per URL)
 - `actors/tech-stack`: Website Technology Stack Detector (Apify actor, pay per site)
 - `actors/structured-data`: Schema Markup Extractor and Rich Results Validator (Apify actor, pay per page)
+- `actors/sitemap-extractor`: Sitemap URL Extractor (Apify actor, pay per URL)

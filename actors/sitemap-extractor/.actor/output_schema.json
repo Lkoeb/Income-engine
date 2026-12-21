@@ -1,0 +1,9 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Sitemap URL output",
+  "description": "Every URL found, plus a summary per website.",
+  "properties": {
+    "results": { "type": "string", "title": "URLs", "description": "One row per URL with lastmod, priority, images and the sitemap it came from.", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Summary (JSON)", "description": "Sitemaps found and failed, and URL counts per website.", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

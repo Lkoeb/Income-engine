@@ -1,0 +1,12 @@
+{
+  "title": "Sitemap URL Extractor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "websites": { "title": "Websites or sitemap URLs", "type": "array", "editor": "stringList", "description": "A domain (we find the sitemaps for you) or a direct sitemap URL, one per line.", "prefill": ["apify.com"] },
+    "urlFilter": { "title": "Only URLs matching (regex)", "type": "string", "editor": "textfield", "description": "Optional. For example /blog/ to keep only blog posts." },
+    "maxUrls": { "title": "Maximum URLs", "type": "integer", "default": 10000, "minimum": 1, "maximum": 1000000, "description": "Stop after exporting this many URLs in total." },
+    "maxSitemaps": { "title": "Maximum sitemap files per site", "type": "integer", "default": 500, "minimum": 1, "maximum": 50000, "description": "Safety limit for very large sitemap indexes." }
+  },
+  "required": ["websites"]
+}

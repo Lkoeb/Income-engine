@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: http://localhost:8769/sitemap_index.xml
