@@ -1,0 +1,9 @@
+{
+  "name": "website-tech-stack-detector",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Detect the CMS, analytics, ad pixels, frameworks and tools any website uses.",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js", "test": "node --test test/*.test.js" },
+  "dependencies": { "apify": "^3.2.0", "crawlee": "^3.11.0", "cheerio": "^1.0.0" }
+}

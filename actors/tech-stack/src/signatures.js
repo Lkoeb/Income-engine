@@ -1,0 +1,110 @@
+// Technology signatures. Each one can match on:
+//   html:    regex tested against the raw HTML
+//   script:  regex tested against every <script src>
+//   meta:    { name, re } tested against <meta name=...> content (generator etc.)
+//   header:  { name, re } tested against a response header (lower-case name)
+//   cookie:  regex tested against Set-Cookie header names
+// Keep patterns specific: a false positive costs a buyer's trust.
+
+export const SIGNATURES = [
+    // CMS and site builders
+    { name: 'WordPress', category: 'CMS', html: /\/wp-content\/|\/wp-includes\//i, meta: { name: 'generator', re: /WordPress/i } },
+    { name: 'Shopify', category: 'Ecommerce', html: /cdn\.shopify\.com|Shopify\.theme/i, header: { name: 'x-shopid', re: /./ } },
+    { name: 'WooCommerce', category: 'Ecommerce', html: /woocommerce/i },
+    { name: 'Magento', category: 'Ecommerce', html: /Mage\.Cookies|\/static\/version\d+\/frontend\//i },
+    { name: 'BigCommerce', category: 'Ecommerce', html: /cdn\d*\.bigcommerce\.com/i },
+    { name: 'PrestaShop', category: 'Ecommerce', meta: { name: 'generator', re: /PrestaShop/i } },
+    { name: 'Wix', category: 'Site builder', html: /static\.wixstatic\.com|wix-bolt/i, meta: { name: 'generator', re: /Wix\.com/i } },
+    { name: 'Squarespace', category: 'Site builder', html: /static1\.squarespace\.com|Static\.SQUARESPACE_CONTEXT/i },
+    { name: 'Webflow', category: 'Site builder', html: /data-wf-page|assets\.website-files\.com|cdn\.prod\.website-files\.com/i },
+    { name: 'Framer', category: 'Site builder', html: /framerusercontent\.com|__framer/i },
+    { name: 'Ghost', category: 'CMS', meta: { name: 'generator', re: /Ghost/i } },
+    { name: 'Drupal', category: 'CMS', html: /\/sites\/default\/files\/|Drupal\.settings/i, meta: { name: 'generator', re: /Drupal/i }, header: { name: 'x-generator', re: /Drupal/i } },
+    { name: 'Joomla', category: 'CMS', meta: { name: 'generator', re: /Joomla/i } },
+    { name: 'HubSpot CMS', category: 'CMS', header: { name: 'x-hs-hub-id', re: /./ } },
+    { name: 'Weebly', category: 'Site builder', html: /editmysite\.com/i },
+    { name: 'GoDaddy Website Builder', category: 'Site builder', meta: { name: 'generator', re: /Starfield|GoDaddy/i } },
+    { name: 'Duda', category: 'Site builder', html: /dudamobile\.com|irp\.cdn-website\.com/i },
+
+    // JavaScript frameworks
+    { name: 'Next.js', category: 'JavaScript framework', html: /\/_next\/static\/|__NEXT_DATA__/, header: { name: 'x-powered-by', re: /Next\.js/i } },
+    { name: 'Nuxt', category: 'JavaScript framework', html: /\/_nuxt\/|window\.__NUXT__/ },
+    { name: 'Gatsby', category: 'JavaScript framework', html: /id="___gatsby"/ },
+    { name: 'React', category: 'JavaScript library', html: /data-reactroot|react-dom(\.production)?(\.min)?\.js/i },
+    { name: 'Vue.js', category: 'JavaScript library', html: /data-v-[0-9a-f]{8}|vue(\.runtime)?(\.global)?(\.prod)?(\.min)?\.js/i },
+    { name: 'Angular', category: 'JavaScript framework', html: /ng-version="/ },
+    { name: 'Svelte', category: 'JavaScript framework', html: /class="[^"]*svelte-[a-z0-9]{6}/ },
+    { name: 'Astro', category: 'JavaScript framework', html: /astro-island|\/_astro\// },
+    { name: 'jQuery', category: 'JavaScript library', script: /jquery[.-]?(\d[\d.]*)?(\.min)?\.js/i },
+    { name: 'Bootstrap', category: 'UI framework', html: /bootstrap(\.bundle)?(\.min)?\.(css|js)/i },
+    { name: 'Tailwind CSS', category: 'UI framework', html: /tailwindcss/i },
+
+    // Analytics
+    { name: 'Google Analytics 4', category: 'Analytics', html: /gtag\/js\?id=G-|['"]G-[A-Z0-9]{6,}['"]/ },
+    { name: 'Google Tag Manager', category: 'Tag manager', html: /googletagmanager\.com\/gtm\.js|GTM-[A-Z0-9]{4,}/ },
+    { name: 'Google Analytics (Universal)', category: 'Analytics', html: /google-analytics\.com\/analytics\.js|['"]UA-\d{4,}-\d+['"]/ },
+    { name: 'Plausible', category: 'Analytics', script: /plausible\.io\/js/i },
+    { name: 'Fathom', category: 'Analytics', script: /cdn\.usefathom\.com/i },
+    { name: 'Matomo', category: 'Analytics', html: /matomo\.js|piwik\.js|_paq\.push/ },
+    { name: 'Hotjar', category: 'Analytics', html: /static\.hotjar\.com|hjSiteSettings/ },
+    { name: 'Microsoft Clarity', category: 'Analytics', html: /clarity\.ms\/tag/ },
+    { name: 'Mixpanel', category: 'Analytics', html: /cdn\.mxpnl\.com|mixpanel\.init/ },
+    { name: 'Segment', category: 'Customer data platform', html: /cdn\.segment\.com\/analytics\.js/ },
+    { name: 'Heap', category: 'Analytics', html: /cdn\.heapanalytics\.com|heap\.load\(/ },
+    { name: 'PostHog', category: 'Analytics', html: /posthog\.init|\/static\/array\.js.*posthog|i\.posthog\.com/ },
+
+    // Advertising pixels
+    { name: 'Meta Pixel', category: 'Advertising', html: /connect\.facebook\.net\/[^"']*\/fbevents\.js|fbq\(['"]init/ },
+    { name: 'Google Ads', category: 'Advertising', html: /gtag\/js\?id=AW-|['"]AW-\d{6,}['"]|googleadservices\.com\/pagead\/conversion/ },
+    { name: 'TikTok Pixel', category: 'Advertising', html: /analytics\.tiktok\.com\/i18n\/pixel/ },
+    { name: 'LinkedIn Insight Tag', category: 'Advertising', html: /snap\.licdn\.com\/li\.lms-analytics|_linkedin_partner_id/ },
+    { name: 'Pinterest Tag', category: 'Advertising', html: /s\.pinimg\.com\/ct\/core\.js|pintrk\(/ },
+    { name: 'X (Twitter) Pixel', category: 'Advertising', html: /static\.ads-twitter\.com\/uwt\.js|twq\(['"]init/ },
+    { name: 'Google AdSense', category: 'Advertising', html: /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/ },
+    { name: 'Microsoft Advertising (UET)', category: 'Advertising', html: /bat\.bing\.com\/bat\.js/ },
+
+    // Marketing, chat, CRM
+    { name: 'HubSpot', category: 'Marketing automation', html: /js\.hs-scripts\.com|js\.hsforms\.net|js\.hs-analytics\.net/ },
+    { name: 'Mailchimp', category: 'Email marketing', html: /chimpstatic\.com|list-manage\.com/ },
+    { name: 'Klaviyo', category: 'Email marketing', html: /static\.klaviyo\.com|klaviyo\.js/ },
+    { name: 'ActiveCampaign', category: 'Email marketing', html: /trackcmp\.net|activehosted\.com/ },
+    { name: 'Intercom', category: 'Live chat', html: /widget\.intercom\.io|intercomSettings/ },
+    { name: 'Drift', category: 'Live chat', html: /js\.driftt\.com/ },
+    { name: 'Zendesk', category: 'Live chat', html: /static\.zdassets\.com|zEmbed/ },
+    { name: 'Tidio', category: 'Live chat', html: /code\.tidio\.co/ },
+    { name: 'Tawk.to', category: 'Live chat', html: /embed\.tawk\.to/ },
+    { name: 'Crisp', category: 'Live chat', html: /client\.crisp\.chat/ },
+    { name: 'LiveChat', category: 'Live chat', html: /cdn\.livechatinc\.com/ },
+    { name: 'Calendly', category: 'Scheduling', html: /assets\.calendly\.com|calendly\.com\/[a-z0-9-]+/ },
+    { name: 'Typeform', category: 'Forms', html: /embed\.typeform\.com/ },
+    { name: 'OneTrust', category: 'Cookie consent', html: /cdn\.cookielaw\.org|optanon/i },
+    { name: 'Cookiebot', category: 'Cookie consent', html: /consent\.cookiebot\.com/ },
+    { name: 'Stripe', category: 'Payments', html: /js\.stripe\.com/ },
+    { name: 'PayPal', category: 'Payments', html: /paypal\.com\/sdk\/js|paypalobjects\.com/ },
+    { name: 'reCAPTCHA', category: 'Security', html: /google\.com\/recaptcha|recaptcha\/api\.js/ },
+    { name: 'hCaptcha', category: 'Security', html: /hcaptcha\.com\/1\/api\.js/ },
+    { name: 'Google Fonts', category: 'Fonts', html: /fonts\.googleapis\.com/ },
+    { name: 'Font Awesome', category: 'Fonts', html: /font-?awesome/i },
+    { name: 'Yoast SEO', category: 'SEO plugin', html: /yoast-schema-graph|Yoast SEO/ },
+    { name: 'Rank Math', category: 'SEO plugin', html: /rank-math/i },
+    { name: 'Elementor', category: 'Page builder', html: /elementor/i },
+    { name: 'Divi', category: 'Page builder', html: /et_pb_|\/themes\/Divi\// },
+
+    // Hosting, CDN, servers (headers)
+    { name: 'Cloudflare', category: 'CDN', header: { name: 'server', re: /cloudflare/i } },
+    { name: 'Vercel', category: 'Hosting', header: { name: 'server', re: /Vercel/i } },
+    { name: 'Netlify', category: 'Hosting', header: { name: 'server', re: /Netlify/i } },
+    { name: 'Amazon CloudFront', category: 'CDN', header: { name: 'via', re: /CloudFront/i } },
+    { name: 'Fastly', category: 'CDN', header: { name: 'x-served-by', re: /cache-/i } },
+    { name: 'Akamai', category: 'CDN', header: { name: 'server', re: /AkamaiGHost/i } },
+    { name: 'GitHub Pages', category: 'Hosting', header: { name: 'server', re: /GitHub\.com/i } },
+    { name: 'WP Engine', category: 'Hosting', header: { name: 'x-powered-by', re: /WP Engine/i } },
+    { name: 'Kinsta', category: 'Hosting', header: { name: 'x-kinsta-cache', re: /./ } },
+    { name: 'Nginx', category: 'Web server', header: { name: 'server', re: /^nginx/i } },
+    { name: 'Apache', category: 'Web server', header: { name: 'server', re: /^Apache/i } },
+    { name: 'Microsoft IIS', category: 'Web server', header: { name: 'server', re: /IIS/i } },
+    { name: 'LiteSpeed', category: 'Web server', header: { name: 'server', re: /LiteSpeed/i } },
+    { name: 'PHP', category: 'Programming language', header: { name: 'x-powered-by', re: /PHP/i }, cookie: /^PHPSESSID$/ },
+    { name: 'ASP.NET', category: 'Web framework', header: { name: 'x-powered-by', re: /ASP\.NET/i }, cookie: /^ASP\.NET_SessionId$/ },
+    { name: 'Express', category: 'Web framework', header: { name: 'x-powered-by', re: /^Express$/i } },
+];

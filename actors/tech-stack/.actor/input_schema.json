@@ -1,0 +1,12 @@
+{
+  "title": "Tech stack detector input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "websites": { "title": "Websites", "type": "array", "editor": "stringList", "description": "Domains or URLs, one per line. https:// is added if missing.", "prefill": ["apify.com", "shopify.com"] },
+    "includeSocialProfiles": { "title": "Include social profiles", "type": "boolean", "default": true, "description": "Also list the company's own Facebook, Instagram, LinkedIn, X, YouTube, TikTok and Pinterest pages linked from the site." },
+    "maxConcurrency": { "title": "Parallel requests", "type": "integer", "default": 10, "minimum": 1, "maximum": 50, "description": "How many websites to check at once." },
+    "useProxy": { "title": "Use Apify Proxy", "type": "boolean", "default": false, "description": "Route requests through Apify Proxy if some sites block you." }
+  },
+  "required": ["websites"]
+}

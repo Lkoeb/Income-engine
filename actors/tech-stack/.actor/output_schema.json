@@ -1,0 +1,8 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Tech stack output",
+  "description": "One row per website with detected technologies.",
+  "properties": {
+    "results": { "type": "string", "title": "Websites", "description": "Technologies, categories, versions and social profiles for each website.", "template": "{{links.apiDefaultDatasetUrl}}/items" }
+  }
+}
