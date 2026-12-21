@@ -57,19 +57,25 @@ export function extractContacts($, html) {
     return { emails: [...emails], phones: [...phones], socials };
 }
 
-// Links on the same host that usually hold contact details.
+// Links on the same host that usually hold contact details, best first:
+// contact pages, then imprint/about/team, then support and legal pages.
+const LINK_PRIORITY = [/contact|kontakt|contacto|contatti|get-in-touch/, /impressum|imprint|mentions-legales/, /about|team|ueber-uns|über-uns/, /support|help|legal/];
 export function contactPageLinks($, baseUrl, limit = 4) {
     const host = new URL(baseUrl).hostname;
-    const out = [];
+    const found = new Map();
     $('a[href]').each((_, el) => {
         const href = $(el).attr('href');
         const label = `${$(el).text()} ${href}`.toLowerCase();
-        if (!/contact|about|impressum|imprint|team|support|kontakt|contacto|legal/.test(label)) return;
+        const rank = LINK_PRIORITY.findIndex((re) => re.test(label));
+        if (rank < 0) return;
         try {
             const u = new URL(href, baseUrl);
             u.hash = '';
-            if (u.hostname === host && !out.includes(u.href) && u.href !== baseUrl) out.push(u.href);
+            if (!/^https?:$/.test(u.protocol) || u.hostname !== host || u.href === baseUrl) return;
+            // Prefer short paths: /contact beats /legal/some-long-policy-page.
+            const score = rank * 100 + u.pathname.split('/').filter(Boolean).length * 10 + (u.search ? 5 : 0);
+            if (!found.has(u.href) || found.get(u.href) > score) found.set(u.href, score);
         } catch { /* ignore */ }
     });
-    return out.slice(0, limit);
+    return [...found.entries()].sort((a, b) => a[1] - b[1]).map(([u]) => u).slice(0, limit);
 }

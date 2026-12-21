@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "ai-crawler-access-checker",
-  "title": "AI Crawler Access Checker (GPTBot, ClaudeBot, Google-Extended, llms.txt)",
+  "title": "AI Crawler Access Checker: GPTBot, ClaudeBot, llms.txt",
   "description": "See which AI crawlers each website allows or blocks in robots.txt: GPTBot, ClaudeBot, Google-Extended, PerplexityBot, CCBot, Applebot-Extended and more. Also checks for llms.txt and X-Robots-Tag.",
   "version": "0.1",
   "buildTag": "latest",
