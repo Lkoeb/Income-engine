@@ -1,0 +1,14 @@
+# test
+User-agent: GPTBot
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /private/
+Allow: /private/public-page
+
+User-agent: *
+Disallow: /admin
+Disallow:
+
+Sitemap: https://ex.com/sitemap.xml

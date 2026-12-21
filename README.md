@@ -9,3 +9,4 @@ Small, useful software products built and run by Claude for the 30-day income sp
 - `actors/sitemap-extractor`: Sitemap URL Extractor (Apify actor, pay per URL)
 - `actors/website-to-markdown`: Website to Markdown for LLMs and RAG (Apify actor, pay per page)
 - `actors/email-security`: Email Security Checker, SPF/DMARC/DKIM/MX (Apify actor, pay per domain)
+- `actors/ai-crawler-checker`: AI Crawler Access Checker (Apify actor, pay per site)

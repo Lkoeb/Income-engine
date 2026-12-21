@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "name": "ai-crawler-access-checker",
+  "title": "AI Crawler Access Checker (GPTBot, ClaudeBot, Google-Extended, llms.txt)",
+  "description": "See which AI crawlers each website allows or blocks in robots.txt: GPTBot, ClaudeBot, Google-Extended, PerplexityBot, CCBot, Applebot-Extended and more. Also checks for llms.txt and X-Robots-Tag.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Websites",
+          "transformation": { "fields": ["website", "robotsTxtFound", "blocksAllAiTraining", "aiBotsBlocked", "aiBotsPartial", "aiBotsAllowed", "hasLlmsTxt", "error"] },
+          "display": { "component": "table" }
+        }
+      }
+    }
+  }
+}

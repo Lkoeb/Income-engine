@@ -1,0 +1,11 @@
+{
+  "title": "AI crawler access checker input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "websites": { "title": "Websites", "type": "array", "editor": "stringList", "description": "Domains or URLs, one per line.", "prefill": ["nytimes.com", "apify.com"] },
+    "paths": { "title": "Paths to test", "type": "array", "editor": "stringList", "description": "Paths checked against each bot's rules, for example / and /blog/. A bot is 'partial' when only some are allowed.", "default": ["/"] },
+    "maxConcurrency": { "title": "Parallel checks", "type": "integer", "default": 10, "minimum": 1, "maximum": 50, "description": "How many websites to check at once." }
+  },
+  "required": ["websites"]
+}

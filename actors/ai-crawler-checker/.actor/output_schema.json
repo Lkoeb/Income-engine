@@ -1,0 +1,8 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "AI crawler access output",
+  "description": "One row per website.",
+  "properties": {
+    "results": { "type": "string", "title": "Websites", "description": "Allowed, blocked and partial AI bots, llms.txt and per-bot detail.", "template": "{{links.apiDefaultDatasetUrl}}/items" }
+  }
+}
