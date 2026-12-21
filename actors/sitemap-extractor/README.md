@@ -22,3 +22,9 @@ One row per URL with `website`, `url`, `lastmod`, `changefreq`, `priority`, `ima
 ## Pricing
 
 You pay per URL exported. Set a filter or a maximum to control cost; the run stops cleanly at your spending limit.
+
+## Related
+
+- [Site Migration SEO Kit: URL mapping sheet, redirect generator and launch checklist](https://lawsonkoe.gumroad.com/l/site-migration-seo-kit)
+- [Bulk Redirect Checker](https://apify.com/lktools/bulk-redirect-checker)
+- [Bulk PageSpeed Checker](https://apify.com/lktools/bulk-pagespeed-checker)

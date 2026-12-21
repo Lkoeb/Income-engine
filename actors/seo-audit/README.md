@@ -41,3 +41,9 @@ You pay per page audited. The run stops cleanly when it reaches your spending li
 ## Use with AI agents and automations
 
 The `SUMMARY` record is plain JSON, so you can trigger the actor from Make, Zapier, n8n or an AI agent and act on the score or the broken link list.
+
+## Related
+
+- [SEO Audit Kit: checklist, scoring dashboard and client report template](https://lawsonkoe.gumroad.com/l/seo-audit-kit)
+- [Bulk Redirect Checker](https://apify.com/lktools/bulk-redirect-checker)
+- [Sitemap URL Extractor](https://apify.com/lktools/sitemap-url-extractor)

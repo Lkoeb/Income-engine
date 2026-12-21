@@ -26,3 +26,8 @@ You pay per URL traced.
 ## Tips
 
 Pair it with the Sitemap URL Extractor to check every URL on a site, or feed it the old URL list from a migration spreadsheet.
+
+## Related
+
+- [Site Migration SEO Kit](https://lawsonkoe.gumroad.com/l/site-migration-seo-kit)
+- [Sitemap URL Extractor](https://apify.com/lktools/sitemap-url-extractor)

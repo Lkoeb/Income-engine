@@ -23,3 +23,8 @@ You pay per domain checked. Domains that fail to resolve are free.
 ## Notes
 
 DKIM can only be confirmed for the selectors tried; a domain using an unusual selector may show "not found". Results reflect public DNS at the time of the run.
+
+## Related
+
+- [Website Technology Stack Detector](https://apify.com/lktools/website-tech-stack-detector)
+- [Website Contact Details Extractor](https://apify.com/lktools/website-contact-extractor)

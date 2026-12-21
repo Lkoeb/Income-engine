@@ -28,3 +28,9 @@ You pay per URL tested (each device counts as one test). Failed tests are not ch
 ## Notes
 
 Results come from Google's PageSpeed Insights API, so scores match what you see on pagespeed.web.dev, including its normal run-to-run variation. Real-user data only exists for pages with enough Chrome traffic.
+
+## Related
+
+- [Core Web Vitals Fix Playbook: decision trees and fix recipes for LCP, INP and CLS](https://lawsonkoe.gumroad.com/l/core-web-vitals-playbook)
+- [Website SEO Audit](https://apify.com/lktools/website-seo-audit)
+- [Sitemap URL Extractor](https://apify.com/lktools/sitemap-url-extractor)

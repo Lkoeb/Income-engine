@@ -26,3 +26,8 @@ You pay per page converted. Failed pages are free, and the run stops cleanly at 
 ## Notes
 
 Pages are fetched as static HTML, so content that only appears after JavaScript runs may be missing. Please respect each site's terms and robots rules.
+
+## Related
+
+- [AI Crawler Access Checker](https://apify.com/lktools/ai-crawler-access-checker)
+- [Sitemap URL Extractor](https://apify.com/lktools/sitemap-url-extractor)

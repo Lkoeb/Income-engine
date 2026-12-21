@@ -19,3 +19,8 @@ You pay per website processed, however many pages it reads. Sites that fail to l
 ## Responsible use
 
 The actor only reads what businesses publish on their own websites. You are responsible for using the results lawfully: follow anti-spam laws (such as CAN-SPAM and GDPR/ePrivacy in the EU), honor opt-outs and do not use it to collect data about private individuals.
+
+## Related
+
+- [Website Technology Stack Detector](https://apify.com/lktools/website-tech-stack-detector)
+- [Email Security Checker](https://apify.com/lktools/email-dns-security-checker)

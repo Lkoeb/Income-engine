@@ -25,3 +25,8 @@ You pay per page checked. The run stops cleanly at your spending limit.
 ## Notes
 
 This is a fast static check of the page HTML. Markup added later by JavaScript will not be seen, and passing these checks does not guarantee Google will show a rich result.
+
+## Related
+
+- [Schema Markup Starter Kit: 17 copy-paste JSON-LD templates](https://lawsonkoe.gumroad.com/l/schema-starter-kit)
+- [Website SEO Audit](https://apify.com/lktools/website-seo-audit)

@@ -23,3 +23,8 @@ You pay per website checked. Unreachable sites are free.
 ## Notes
 
 robots.txt is a request, not an enforcement mechanism. A missing robots.txt (404) means everything is allowed; a server error (5xx) means crawlers treat the site as blocked.
+
+## Related
+
+- [Website to Markdown for LLMs](https://apify.com/lktools/website-to-markdown)
+- [Website SEO Audit](https://apify.com/lktools/website-seo-audit)

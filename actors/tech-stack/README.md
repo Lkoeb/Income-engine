@@ -26,3 +26,8 @@ You pay per website analyzed. Failed sites are free, and the run stops cleanly a
 ## Notes
 
 Detection reads the home page HTML and response headers only, so tools loaded later by JavaScript or used only on inner pages may not appear. Please use the results in line with privacy and anti-spam laws.
+
+## Related
+
+- [Website Contact Details Extractor](https://apify.com/lktools/website-contact-extractor)
+- [Email Security Checker](https://apify.com/lktools/email-dns-security-checker)
