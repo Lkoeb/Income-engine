@@ -13,10 +13,127 @@
       "views": {
         "overview": {
           "title": "Pages",
-          "transformation": { "fields": ["url", "statusCode", "issueCount", "title", "titleLength", "metaDescriptionLength", "wordCount", "imagesMissingAlt", "loadTimeMs"] },
-          "display": { "component": "table" }
+          "transformation": {
+            "fields": [
+              "url",
+              "statusCode",
+              "issueCount",
+              "title",
+              "titleLength",
+              "metaDescriptionLength",
+              "wordCount",
+              "imagesMissingAlt",
+              "loadTimeMs"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      },
+      "fields": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Page URL that was requested"
+          },
+          "finalUrl": {
+            "type": "string",
+            "description": "URL after redirects"
+          },
+          "statusCode": {
+            "type": "integer",
+            "description": "HTTP status code"
+          },
+          "loadTimeMs": {
+            "type": "integer",
+            "description": "Time to load the page in milliseconds"
+          },
+          "title": {
+            "type": "string",
+            "description": "Page title"
+          },
+          "titleLength": {
+            "type": "integer",
+            "description": "Title length in characters"
+          },
+          "metaDescription": {
+            "type": "string",
+            "description": "Meta description"
+          },
+          "metaDescriptionLength": {
+            "type": "integer",
+            "description": "Meta description length in characters"
+          },
+          "h1": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "H1 headings"
+          },
+          "h2Count": {
+            "type": "integer",
+            "description": "Number of H2 headings"
+          },
+          "canonical": {
+            "type": "string",
+            "description": "Canonical URL"
+          },
+          "robots": {
+            "type": "string",
+            "description": "Meta robots directives"
+          },
+          "lang": {
+            "type": "string",
+            "description": "HTML lang attribute"
+          },
+          "wordCount": {
+            "type": "integer",
+            "description": "Visible word count"
+          },
+          "imageCount": {
+            "type": "integer",
+            "description": "Number of images"
+          },
+          "imagesMissingAlt": {
+            "type": "integer",
+            "description": "Images without alt text"
+          },
+          "internalLinks": {
+            "type": "integer",
+            "description": "Links to the same site"
+          },
+          "externalLinks": {
+            "type": "integer",
+            "description": "Links to other sites"
+          },
+          "nofollowLinks": {
+            "type": "integer",
+            "description": "Links marked nofollow"
+          },
+          "structuredDataTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Schema.org types found in JSON-LD"
+          },
+          "issueCount": {
+            "type": "integer",
+            "description": "Number of SEO issues on the page"
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Issues with severity, code and message"
+          }
         }
       }
     }
-  }
+  },
+  "output": "./output_schema.json"
 }
