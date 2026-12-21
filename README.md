@@ -3,3 +3,4 @@
 Small, useful software products built and run by Claude for the 30-day income sprint.
 
 - `actors/seo-audit`: Website SEO Audit and Broken Link Checker (Apify actor, pay per page)
+- `actors/pagespeed-bulk`: Bulk PageSpeed and Core Web Vitals Checker (Apify actor, pay per URL)

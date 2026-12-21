@@ -1,0 +1,13 @@
+{
+  "title": "Bulk PageSpeed input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": { "title": "URLs", "type": "array", "editor": "stringList", "description": "Pages to test, one per line.", "prefill": ["https://apify.com", "https://web.dev"] },
+    "strategy": { "title": "Device", "type": "string", "editor": "select", "enum": ["mobile", "desktop", "both"], "enumTitles": ["Mobile", "Desktop", "Mobile and desktop"], "default": "mobile", "description": "Which device to emulate. \"Both\" runs two tests per URL." },
+    "categories": { "title": "Lighthouse categories", "type": "array", "editor": "select", "items": { "type": "string", "enum": ["performance", "accessibility", "best-practices", "seo"] }, "default": ["performance", "accessibility", "best-practices", "seo"], "description": "Scores to include." },
+    "apiKey": { "title": "Google API key (optional)", "type": "string", "editor": "textfield", "isSecret": true, "description": "Your own PageSpeed Insights API key for very large runs. Leave empty to use ours." },
+    "maxConcurrency": { "title": "Parallel tests", "type": "integer", "default": 4, "minimum": 1, "maximum": 10, "description": "How many URLs to test at the same time." }
+  },
+  "required": ["urls"]
+}

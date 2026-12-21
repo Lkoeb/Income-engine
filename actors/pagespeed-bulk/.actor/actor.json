@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "name": "bulk-pagespeed-checker",
+  "title": "Bulk PageSpeed and Core Web Vitals Checker",
+  "description": "Check Google PageSpeed Insights scores and Core Web Vitals (LCP, INP, CLS) for hundreds of URLs at once, on mobile and desktop, with the top fixes for each page.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Results",
+          "transformation": { "fields": ["url", "strategy", "performanceScore", "performanceRating", "coreWebVitalsAssessment", "largestContentfulPaintMs", "cumulativeLayoutShift", "totalBlockingTimeMs", "field_inp", "seoScore", "accessibilityScore", "error"] },
+          "display": { "component": "table" }
+        }
+      }
+    }
+  }
+}

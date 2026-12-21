@@ -1,0 +1,23 @@
+{
+  "loadingExperience": {
+    "id": "https://example.com/",
+    "overall_category": "AVERAGE",
+    "metrics": {
+      "LARGEST_CONTENTFUL_PAINT_MS": { "percentile": 2900, "category": "AVERAGE" },
+      "INTERACTION_TO_NEXT_PAINT": { "percentile": 180, "category": "FAST" },
+      "CUMULATIVE_LAYOUT_SHIFT_SCORE": { "percentile": 5, "category": "FAST" }
+    }
+  },
+  "lighthouseResult": {
+    "finalDisplayedUrl": "https://example.com/",
+    "categories": { "performance": { "score": 0.72 }, "seo": { "score": 0.9 } },
+    "audits": {
+      "largest-contentful-paint": { "numericValue": 3120.4 },
+      "cumulative-layout-shift": { "numericValue": 0.04213 },
+      "total-blocking-time": { "numericValue": 250 },
+      "render-blocking-resources": { "id": "render-blocking-resources", "title": "Eliminate render-blocking resources", "details": { "type": "opportunity", "overallSavingsMs": 820 } },
+      "unused-javascript": { "id": "unused-javascript", "title": "Reduce unused JavaScript", "details": { "type": "opportunity", "overallSavingsMs": 1300 } },
+      "uses-text-compression": { "id": "uses-text-compression", "title": "Enable text compression", "details": { "type": "opportunity", "overallSavingsMs": 0 } }
+    }
+  }
+}

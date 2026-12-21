@@ -1,0 +1,9 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Bulk PageSpeed output",
+  "description": "One row per URL and device, plus a summary.",
+  "properties": {
+    "results": { "type": "string", "title": "Results", "description": "Scores, Core Web Vitals and top fixes for each URL.", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Summary (JSON)", "description": "Average scores and the slowest pages.", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

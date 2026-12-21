@@ -1,0 +1,9 @@
+{
+  "name": "bulk-pagespeed-checker",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Check PageSpeed Insights scores and Core Web Vitals for many URLs at once.",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js", "test": "node --test test/*.test.js" },
+  "dependencies": { "apify": "^3.2.0" }
+}
