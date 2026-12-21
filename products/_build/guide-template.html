@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="$lang$">
+<head>
+<meta charset="utf-8">
+<title>$title$</title>
+$for(css)$
+<link rel="stylesheet" href="$css$">
+$endfor$
+$if(highlighting-css)$
+<style>$highlighting-css$</style>
+$endif$
+</head>
+<body>
+<section class="cover">
+  <div class="brand">LK Tools · SEO templates</div>
+  <div class="bar"></div>
+  <h1 class="title">$title$</h1>
+  $if(subtitle)$<p class="subtitle">$subtitle$</p>$endif$
+  <p class="version">$version$</p>
+</section>
+$if(toc)$
+<nav class="toc"><h2>Contents</h2>$table-of-contents$</nav>
+$endif$
+<main>
+$body$
+</main>
+</body>
+</html>
