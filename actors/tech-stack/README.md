@@ -11,7 +11,7 @@ Paste a list of websites and find out what each one is built with: CMS, ecommerc
 
 ## What it detects
 
-Over 90 technologies across CMS and site builders (WordPress, Shopify, Wix, Squarespace, Webflow, Framer, Drupal and more), analytics (GA4, Google Tag Manager, Hotjar, Clarity, Plausible, Mixpanel), ad pixels (Meta, Google Ads, TikTok, LinkedIn, Pinterest, X, Microsoft), marketing and chat (HubSpot, Klaviyo, Mailchimp, Intercom, Zendesk, Tidio), payments (Stripe, PayPal), frameworks (Next.js, Nuxt, React, Vue, Angular, Astro), and hosting and CDN (Cloudflare, Vercel, Netlify, CloudFront, WP Engine).
+Nearly 90 technologies across CMS and site builders (WordPress, Shopify, Wix, Squarespace, Webflow, Framer, Drupal and more), analytics (GA4, Google Tag Manager, Hotjar, Clarity, Plausible, Mixpanel), ad pixels (Meta, Google Ads, TikTok, LinkedIn, Pinterest, X, Microsoft), marketing and chat (HubSpot, Klaviyo, Mailchimp, Intercom, Zendesk, Tidio), payments (Stripe, PayPal), frameworks (Next.js, Nuxt, React, Vue, Angular, Astro), and hosting and CDN (Cloudflare, Vercel, Netlify, CloudFront, WP Engine).
 
 Optionally it also lists the company's own social media pages that the site links to.
 
