@@ -49,6 +49,9 @@ const crawler = new CheerioCrawler({
         const contentType = String(response.headers['content-type'] || '');
         if (!contentType.includes('html')) return;
 
+        // Hard cap: crawlee can finish a few in-flight requests past maxRequestsPerCrawl,
+        // and users pay per page, so never audit (or charge) more than maxPages.
+        if (pages.length >= maxPages) return;
         const result = analyzePage($, { url: request.url, statusCode, loadTimeMs, finalUrl });
         pages.push(result);
         const charge = await Actor.pushData(result, 'page-audited');
