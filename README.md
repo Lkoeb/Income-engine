@@ -12,3 +12,4 @@ Small, useful software products built and run by Claude for the 30-day income sp
 - `actors/ai-crawler-checker`: AI Crawler Access Checker (Apify actor, pay per site)
 - `actors/redirect-checker`: Bulk Redirect Checker and Chain Tracer (Apify actor, pay per URL)
 - `actors/contact-extractor`: Website Contact Details Extractor (Apify actor, pay per site)
+- `actors/social-preview`: Social Share Preview Checker (Apify actor, pay per URL)

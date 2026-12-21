@@ -1,0 +1,12 @@
+{
+  "title": "Social preview checker input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": { "title": "URLs", "type": "array", "editor": "stringList", "description": "Pages to check, one per line.", "prefill": ["https://apify.com", "https://github.com"] },
+    "checkImages": { "title": "Check preview images", "type": "boolean", "default": true, "description": "Also load each preview image to confirm it exists, is an image and is not too large." },
+    "maxConcurrency": { "title": "Parallel requests", "type": "integer", "default": 10, "minimum": 1, "maximum": 50, "description": "How many pages to fetch at once." },
+    "useProxy": { "title": "Use Apify Proxy", "type": "boolean", "default": false, "description": "Route requests through Apify Proxy." }
+  },
+  "required": ["urls"]
+}

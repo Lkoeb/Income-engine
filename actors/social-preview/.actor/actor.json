@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "name": "social-preview-checker",
+  "title": "Social Share Preview Checker (Open Graph and Twitter Cards)",
+  "description": "Check Open Graph and Twitter Card tags for hundreds of URLs. See the title, description and image each link shows when shared on Facebook, LinkedIn, X, Slack and iMessage, and get a list of what to fix.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "URLs",
+          "transformation": { "fields": ["url", "shown.title", "shown.description", "shown.image", "twitter.card", "ok", "issueCount", "issues", "error"] },
+          "display": { "component": "table" }
+        }
+      }
+    }
+  }
+}

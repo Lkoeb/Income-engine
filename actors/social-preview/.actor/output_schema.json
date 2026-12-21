@@ -1,0 +1,8 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Social preview output",
+  "description": "One row per URL.",
+  "properties": {
+    "results": { "type": "string", "title": "URLs", "description": "What each link shows when shared, all Open Graph and Twitter tags, image check and issues.", "template": "{{links.apiDefaultDatasetUrl}}/items" }
+  }
+}
