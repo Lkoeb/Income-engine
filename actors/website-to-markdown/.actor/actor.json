@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "name": "website-to-markdown",
+  "title": "Website to Markdown for LLMs and RAG",
+  "description": "Convert web pages or a whole site into clean, LLM-ready Markdown. Strips menus, cookie banners and footers, keeps headings, tables, code and links, and can split pages into chunks for embeddings.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Pages",
+          "transformation": { "fields": ["url", "title", "wordCount", "approxTokens", "markdown", "error"] },
+          "display": { "component": "table" }
+        }
+      }
+    }
+  }
+}

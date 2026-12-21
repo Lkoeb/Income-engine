@@ -1,0 +1,17 @@
+{
+  "title": "Website to Markdown input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": { "title": "URLs", "type": "array", "editor": "stringList", "description": "Pages to convert, one per line.", "prefill": ["https://docs.apify.com/platform"] },
+    "crawlSameDomain": { "title": "Crawl the whole site", "type": "boolean", "default": false, "description": "Follow links on the same domain, up to the page limit." },
+    "maxPages": { "title": "Maximum pages", "type": "integer", "default": 20, "minimum": 1, "maximum": 10000, "description": "Stop after converting this many pages." },
+    "onlyMainContent": { "title": "Main content only", "type": "boolean", "default": true, "description": "Remove navigation, headers, footers, sidebars and cookie banners." },
+    "keepImages": { "title": "Keep images", "type": "boolean", "default": true, "description": "Keep images as Markdown image links." },
+    "keepLinks": { "title": "Keep links", "type": "boolean", "default": true, "description": "Keep hyperlinks. Turn off for plain text." },
+    "chunkSize": { "title": "Chunk size (characters)", "type": "integer", "default": 0, "minimum": 0, "maximum": 100000, "description": "Also split each page into chunks of at most this many characters, on heading boundaries. 0 turns it off." },
+    "maxConcurrency": { "title": "Parallel requests", "type": "integer", "default": 5, "minimum": 1, "maximum": 50, "description": "How many pages to fetch at once." },
+    "useProxy": { "title": "Use Apify Proxy", "type": "boolean", "default": false, "description": "Route requests through Apify Proxy." }
+  },
+  "required": ["urls"]
+}

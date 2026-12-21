@@ -1,0 +1,8 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Website to Markdown output",
+  "description": "One row per page with its Markdown.",
+  "properties": {
+    "results": { "type": "string", "title": "Pages", "description": "Title, description, Markdown, word and token counts, and optional chunks per page.", "template": "{{links.apiDefaultDatasetUrl}}/items" }
+  }
+}
