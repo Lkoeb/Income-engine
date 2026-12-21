@@ -1,0 +1,25 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Website SEO Audit output",
+    "description": "An HTML report for the whole site, a JSON summary, and one row per audited page.",
+    "properties": {
+        "report": {
+            "type": "string",
+            "title": "SEO report (HTML)",
+            "description": "Readable report with the site score, issues by type, broken links and duplicate titles.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/REPORT"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Summary (JSON)",
+            "description": "Site score, issue counts, broken links and duplicates as JSON.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        },
+        "pages": {
+            "type": "string",
+            "title": "Audited pages",
+            "description": "One row per audited page with its SEO checks and issues.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}
