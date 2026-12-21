@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "name": "rss-feed-reader",
+  "title": "RSS and Atom Feed Reader to JSON",
+  "description": "Read any RSS, Atom or RDF feed, or give a website and let it find the feed, and get clean JSON items with title, link, date, author, categories, image and full text. Filter by date or keyword.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Items",
+          "transformation": { "fields": ["feedTitle", "title", "url", "published", "author", "categories", "summary"] },
+          "display": { "component": "table" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "title": "RSS feed reader input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "feeds": { "title": "Feeds or websites", "type": "array", "editor": "stringList", "description": "Feed URLs, or website URLs whose feed should be found automatically. One per line.", "prefill": ["https://blog.apify.com/rss/", "https://github.blog"] },
+    "maxItemsPerFeed": { "title": "Maximum items per feed", "type": "integer", "default": 50, "minimum": 1, "maximum": 10000, "description": "Newest items first, as the feed lists them." },
+    "since": { "title": "Only items published since", "type": "string", "editor": "datepicker", "description": "Optional. Skip older items." },
+    "keyword": { "title": "Keyword filter", "type": "string", "editor": "textfield", "description": "Optional. Keep only items whose title or text contains this word." },
+    "includeContent": { "title": "Include full content", "type": "boolean", "default": true, "description": "Add the item's full HTML and plain text when the feed provides it." }
+  },
+  "required": ["feeds"]
+}

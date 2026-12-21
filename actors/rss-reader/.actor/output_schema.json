@@ -1,0 +1,9 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "RSS feed reader output",
+  "description": "One row per feed item plus a summary per feed.",
+  "properties": {
+    "results": { "type": "string", "title": "Items", "description": "Title, link, date, author, categories, image, summary and content per item.", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Summary (JSON)", "description": "Each feed's format, title and item counts, or its error.", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

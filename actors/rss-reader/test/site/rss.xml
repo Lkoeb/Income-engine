@@ -1,0 +1,4 @@
+<?xml version="1.0"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Acme Blog</title><link>https://acme.test</link><description>News</description>
+<item><title>Hello &amp; welcome</title><link>https://acme.test/hello</link><pubDate>Mon, 14 Dec 2026 10:00:00 GMT</pubDate><dc:creator>Ann</dc:creator><category>news</category><description>&lt;p&gt;Short &lt;b&gt;intro&lt;/b&gt;&lt;/p&gt;</description><content:encoded><![CDATA[<p>Full <b>post</b> body</p>]]></content:encoded><enclosure url="https://acme.test/a.jpg" type="image/jpeg"/></item>
+<item><title>Old post</title><link>https://acme.test/old</link><pubDate>Mon, 01 Jan 2024 10:00:00 GMT</pubDate><description>old</description></item>
+</channel></rss>
