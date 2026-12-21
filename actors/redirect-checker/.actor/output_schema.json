@@ -1,0 +1,9 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Redirect checker output",
+  "description": "One row per URL plus a summary.",
+  "properties": {
+    "results": { "type": "string", "title": "URLs", "description": "Status chain, hops, final URL, issues and migration match per URL.", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Summary (JSON)", "description": "Counts of clean URLs, URLs with issues, loops and errors.", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

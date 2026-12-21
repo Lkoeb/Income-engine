@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "name": "bulk-redirect-checker",
+  "title": "Bulk Redirect Checker and Chain Tracer",
+  "description": "Trace the redirect chain of thousands of URLs: every hop and status code, the final URL, loops, long chains, temporary redirects, https downgrades and broken endings. Verify site migrations against expected destinations.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "URLs",
+          "transformation": { "fields": ["url", "statusChain", "finalUrl", "finalStatus", "redirectCount", "matchesExpected", "ok", "issues"] },
+          "display": { "component": "table" }
+        }
+      }
+    }
+  }
+}

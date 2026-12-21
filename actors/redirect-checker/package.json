@@ -1,0 +1,9 @@
+{
+  "name": "bulk-redirect-checker",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Trace redirect chains for many URLs: every hop, status code, final URL, loops and problems.",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js", "test": "node --test test/*.test.js" },
+  "dependencies": { "apify": "^3.2.0" }
+}
