@@ -1,0 +1,14 @@
+{
+  "title": "Structured data validator input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": { "title": "URLs", "type": "array", "editor": "stringList", "description": "Pages to check, one per line.", "prefill": ["https://apify.com"] },
+    "crawlSameDomain": { "title": "Crawl the rest of the site", "type": "boolean", "default": false, "description": "Follow links to other pages on the same domain, up to the page limit." },
+    "maxPages": { "title": "Maximum pages", "type": "integer", "default": 50, "minimum": 1, "maximum": 10000, "description": "Stop after checking this many pages." },
+    "includeRawData": { "title": "Include the raw structured data", "type": "boolean", "default": true, "description": "Add the extracted JSON-LD and microdata objects to each row." },
+    "maxConcurrency": { "title": "Parallel requests", "type": "integer", "default": 5, "minimum": 1, "maximum": 50, "description": "How many pages to fetch at once." },
+    "useProxy": { "title": "Use Apify Proxy", "type": "boolean", "default": false, "description": "Route requests through Apify Proxy." }
+  },
+  "required": ["urls"]
+}

@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "name": "structured-data-validator",
+  "title": "Schema Markup Extractor and Rich Results Validator",
+  "description": "Extract schema.org structured data (JSON-LD and microdata) from many pages at once and check it against Google's required and recommended properties for rich results.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Pages",
+          "transformation": { "fields": ["url", "hasStructuredData", "types", "formats", "errorCount", "warningCount", "error"] },
+          "display": { "component": "table" }
+        }
+      }
+    }
+  }
+}

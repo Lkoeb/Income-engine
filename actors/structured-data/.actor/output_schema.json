@@ -1,0 +1,9 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Structured data output",
+  "description": "One row per page plus a site summary.",
+  "properties": {
+    "results": { "type": "string", "title": "Pages", "description": "Types found, errors, warnings and raw data per page.", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Summary (JSON)", "description": "Type counts, pages with errors and pages with no structured data.", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}
