@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "website-seo-audit",
+  "title": "Website SEO Audit and Broken Link Checker",
+  "description": "Crawl any website and get an SEO score, a clear HTML report, broken links, duplicate titles, missing meta tags, alt text, headings and more.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Pages",
+          "transformation": { "fields": ["url", "statusCode", "issueCount", "title", "titleLength", "metaDescriptionLength", "wordCount", "imagesMissingAlt", "loadTimeMs"] },
+          "display": { "component": "table" }
+        }
+      }
+    }
+  }
+}

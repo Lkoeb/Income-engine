@@ -1,0 +1,13 @@
+{
+  "title": "Website SEO Audit input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrl": { "title": "Website URL", "type": "string", "editor": "textfield", "description": "The page to start from, usually your home page. Only pages on the same domain are crawled.", "prefill": "https://apify.com" },
+    "maxPages": { "title": "Maximum pages", "type": "integer", "description": "Stop after auditing this many pages.", "default": 50, "minimum": 1, "maximum": 10000 },
+    "checkExternalLinks": { "title": "Check external links", "type": "boolean", "description": "Also check links to other websites for errors (up to 500).", "default": false },
+    "maxConcurrency": { "title": "Max concurrency", "type": "integer", "description": "How many pages to fetch at once. Keep it low to be gentle on small sites.", "default": 5, "minimum": 1, "maximum": 50 },
+    "useProxy": { "title": "Use Apify Proxy", "type": "boolean", "description": "Route requests through Apify Proxy. Usually not needed for your own site.", "default": false }
+  },
+  "required": ["startUrl"]
+}
