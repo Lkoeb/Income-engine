@@ -26,12 +26,14 @@ export function parseSpf(records) {
     else if (all === '~') policy = 'softfail';
     else if (all === '?') policy = 'neutral';
     else if (all === '+' || all === '') policy = 'pass';
+    const redirect = (record.match(/\sredirect=(\S+)/i) || [])[1] || null;
+    if (redirect && policy === 'none') policy = 'redirect';
     if (policy === 'pass') issues.push('SPF ends in +all, which lets any server send as this domain.');
     if (policy === 'none') issues.push('SPF has no "all" mechanism at the end.');
     const lookups = (record.match(/\b(include:|a\b|a:|mx\b|mx:|ptr\b|ptr:|exists:|redirect=)/gi) || []).length;
     if (lookups > 10) issues.push(`SPF uses about ${lookups} DNS lookups; the limit is 10.`);
     if (/\bptr\b/i.test(record)) issues.push('SPF uses the deprecated "ptr" mechanism.');
-    return { present: true, record, policy, lookupsEstimate: lookups, issues };
+    return { present: true, record, policy, redirect, lookupsEstimate: lookups, issues };
 }
 
 export function parseDmarc(records) {
@@ -57,11 +59,16 @@ export function parseDkim(found) {
     if (found.length === 0) {
         return { found: false, selectors: [], issues: ['No DKIM key found on common selectors (the domain may use a custom selector).'] };
     }
+    const revoked = found.filter((f) => /p=\s*(;|$)/.test(f.record)).map((f) => f.selector);
+    const active = found.filter((f) => !revoked.includes(f.selector)).map((f) => f.selector);
     const issues = [];
-    for (const f of found) {
-        if (/p=\s*(;|$)/.test(f.record)) issues.push(`DKIM selector "${f.selector}" has an empty key (revoked).`);
+    if (revoked.length) {
+        issues.push(revoked.length > 3
+            ? `${revoked.length} DKIM selectors return an empty (revoked) key, likely a wildcard record that blocks DKIM signing.`
+            : `DKIM selector${revoked.length > 1 ? 's' : ''} ${revoked.map((x) => `"${x}"`).join(', ')} ha${revoked.length > 1 ? 've' : 's'} an empty key (revoked).`);
     }
-    return { found: true, selectors: found.map((f) => f.selector), issues };
+    if (!active.length) issues.push('No active DKIM key found on common selectors.');
+    return { found: active.length > 0, selectors: active, revokedSelectors: revoked, issues };
 }
 
 export function grade(result) {
@@ -86,14 +93,26 @@ export async function checkDomain(dns, domain, { dkimSelectors = DKIM_SELECTORS 
     try {
         mxRecords = (await dns.resolveMx(d)).sort((a, b) => a.priority - b.priority);
     } catch (e) {
+        if (e.code === 'ENOTFOUND') throw new Error('Domain does not exist (NXDOMAIN).');
         if (!MISSING.has(e.code)) throw e;
     }
+    // RFC 7505 null MX ("0 .") means the domain explicitly accepts no mail.
+    const nullMx = mxRecords.length === 1 && ['', '.'].includes(mxRecords[0].exchange);
+    if (nullMx) mxRecords = [];
     const mx = {
         present: mxRecords.length > 0,
+        nullMx,
         records: mxRecords.map((r) => `${r.priority} ${r.exchange}`),
         provider: mxProvider(mxRecords.map((r) => r.exchange).join(' ')),
     };
     const spf = parseSpf(await txt(dns, d));
+    if (spf.policy === 'redirect') {
+        // Follow one redirect= so the "all" policy of the target record counts.
+        const target = parseSpf(await txt(dns, spf.redirect).catch(() => []));
+        spf.policy = target.present ? target.policy : 'none';
+        if (!target.present) spf.issues.push(`SPF redirect target ${spf.redirect} has no SPF record.`);
+        else spf.issues.push(...target.issues.filter((i) => /\+all|no "all"/.test(i)));
+    }
     const dmarc = parseDmarc(await txt(dns, `_dmarc.${d}`));
     const dkimFound = [];
     await Promise.all(dkimSelectors.map(async (sel) => {
@@ -107,7 +126,7 @@ export async function checkDomain(dns, domain, { dkimSelectors = DKIM_SELECTORS 
 
     const result = { domain: d, mx, spf, dmarc, dkim, mtaSts, tlsRpt, bimi };
     Object.assign(result, grade(result));
-    result.issues = [...(mx.present ? [] : ['No MX records: the domain cannot receive email.']), ...spf.issues, ...dmarc.issues, ...dkim.issues];
+    result.issues = [...(mx.present ? [] : [nullMx ? 'Null MX record: the domain declares that it accepts no email.' : 'No MX records: the domain cannot receive email.']), ...spf.issues, ...dmarc.issues, ...dkim.issues];
     result.issueCount = result.issues.length;
     return result;
 }
@@ -123,6 +142,8 @@ export function mxProvider(hosts) {
     if (/messagingengine/.test(h)) return 'Fastmail';
     if (/secureserver\.net/.test(h)) return 'GoDaddy';
     if (/amazonaws|awsapps/.test(h)) return 'Amazon WorkMail / SES';
+    if (/messagelabs/.test(h)) return 'Broadcom Email Security';
+    if (/barracudanetworks/.test(h)) return 'Barracuda';
     if (/yandex/.test(h)) return 'Yandex';
     if (/icloud|apple/.test(h)) return 'iCloud';
     return h ? 'Other' : null;
