@@ -1,0 +1,6 @@
+Old URL,New URL,Redirect type
+/services/web-design/,/web-design/,301
+/old-blog/seo-tips-2019/,/blog/seo-tips/,301
+/blog/seo-tips-2021/,/old-blog/seo-tips-2019/,301
+/promo-summer-2020/,,410
+https://www.oldsite.com/about-us/,/about/,301

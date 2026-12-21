@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "seo-audit-kit",
+    "name": "SEO Audit Kit: 78-Point Checklist, Scoring Dashboard and Client Report Template",
+    "price_cents": 2900,
+    "custom_permalink": "seo-audit-kit",
+    "file": "seo-audit-kit/dist/SEO-Audit-Kit.zip",
+    "cover": "seo-audit-kit/dist/cover.png",
+    "thumbnail": "seo-audit-kit/dist/thumbnail.png",
+    "summary": "Run a full technical and on-page SEO audit and hand the client a polished report.",
+    "tags": ["seo", "seo audit", "checklist", "template", "agency", "excel", "google sheets"],
+    "description": "<p>Run a complete technical and on-page SEO audit in an afternoon, score the site automatically, and deliver a client-ready report.</p><h3>What you get</h3><ul><li><strong>SEO Audit Checklist (.xlsx, works in Excel and Google Sheets)</strong>: 78 checks across 12 areas (crawlability, redirects, architecture, on-page, content, Core Web Vitals, mobile, security, structured data, international and local, links, analytics). Every check has why it matters, how to test it, the tool to use, a priority and an effort estimate.</li><li><strong>Auto-scoring dashboard</strong>: set Pass / Fail / N/A and get a weighted score per area, an overall score and a count of open high-priority issues.</li><li><strong>Priority matrix</strong>: failed checks sorted into Quick wins, Big projects, Fill-ins and Later.</li><li><strong>Client report template (.docx)</strong>: executive summary, scorecard, findings, 30/60/90-day roadmap and next steps. Opens in Word, Google Docs and Pages.</li><li><strong>7-page guide (PDF)</strong>: how to run the audit step by step with mostly free tools.</li></ul><h3>Who it is for</h3><p>Freelancers and agencies who sell audits, in-house marketers, and site owners who want a clear to-do list.</p><h3>Good to know</h3><ul><li>Uses free tools (Google Search Console, PageSpeed Insights) plus any crawler.</li><li>Updated December 2026: INP instead of FID, current structured data support.</li><li>Use it for unlimited client work. Please don't resell the templates themselves.</li><li>An audit finds problems and opportunities. No template can guarantee rankings.</li></ul>"
+  },
+  {
+    "slug": "core-web-vitals-playbook",
+    "name": "Core Web Vitals Fix Playbook: LCP, INP and CLS Decision Trees, Fix Recipes and Tracker",
+    "price_cents": 1900,
+    "custom_permalink": "core-web-vitals-playbook",
+    "file": "core-web-vitals-playbook/dist/Core-Web-Vitals-Fix-Playbook.zip",
+    "cover": "core-web-vitals-playbook/dist/cover.png",
+    "thumbnail": "core-web-vitals-playbook/dist/thumbnail.png",
+    "summary": "Find out why a page fails Core Web Vitals and fix it, template by template.",
+    "tags": ["core web vitals", "page speed", "seo", "wordpress", "shopify", "web performance"],
+    "description": "<p>A practical manual for passing Core Web Vitals: find which metric fails, find the cause, apply the fix, prove it worked.</p><h3>What you get</h3><ul><li><strong>14-page playbook (PDF)</strong>: how to read field vs lab data, decision trees for LCP, INP and CLS, and 17 fix recipes with copy-paste code (image priority, preloading, fonts, yielding to the main thread, layout shift fixes and more).</li><li><strong>Platform notes</strong> for WordPress, Shopify and React / Next.js.</li><li><strong>Core Web Vitals Tracker (.xlsx)</strong>: paste LCP, INP and CLS per URL and get automatic Good / Needs improvement / Poor ratings, the worst metric per template, and a fix log with before and after numbers.</li><li><strong>One-page cheat sheet</strong> to keep next to your editor.</li></ul><h3>Up to date</h3><p>Uses Google's current thresholds (LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th percentile). INP replaced FID in 2024, and this playbook is built around it.</p><h3>Good to know</h3><p>Core Web Vitals are a real but modest ranking factor; the bigger win is usually conversions. This playbook is honest about that. Use it for your own and client sites; please don't resell it.</p>"
+  },
+  {
+    "slug": "schema-starter-kit",
+    "name": "Schema Markup Starter Kit: 17 Copy-Paste JSON-LD Templates (2026)",
+    "price_cents": 1900,
+    "custom_permalink": "schema-starter-kit",
+    "file": "schema-starter-kit/dist/Schema-Markup-Starter-Kit.zip",
+    "cover": "schema-starter-kit/dist/cover.png",
+    "thumbnail": "schema-starter-kit/dist/thumbnail.png",
+    "summary": "17 valid JSON-LD templates plus a planner, so every page type gets the right structured data.",
+    "tags": ["schema markup", "json-ld", "structured data", "seo", "rich results", "template"],
+    "description": "<p>Add the right structured data to every page type without guessing, and skip the rich result types Google has retired.</p><h3>What you get</h3><ul><li><strong>17 JSON-LD templates</strong>, each as .json and as a ready-to-paste .html script tag: Organization, WebSite, LocalBusiness, BreadcrumbList, Article / BlogPosting, Product (with shipping and returns), ProductGroup variants, Service, Event, Recipe, VideoObject (with key moments), JobPosting, SoftwareApplication, ProfilePage, Review, FAQPage and a combined @graph example.</li><li>All templates are valid JSON, with clear UPPER_CASE placeholders so nothing slips through.</li><li><strong>Schema Planner (.xlsx)</strong>: which schema goes on which page type, a rollout tracker, and a list of retired types (HowTo, FAQ limits, Course Info, ClaimReview, Sitelinks search box and more).</li><li><strong>10-page guide (PDF)</strong>: where to put markup on WordPress, Shopify and custom sites, how to test it, and fixes for the most common errors.</li></ul><h3>Good to know</h3><p>Valid markup makes pages eligible for rich results; Google decides whether to show them. Updated for Google's changes through December 2026. Use it on unlimited sites; please don't resell it.</p>"
+  },
+  {
+    "slug": "site-migration-kit",
+    "name": "Site Migration SEO Kit: URL Mapping Sheet, Redirect Generator and Launch Checklist",
+    "price_cents": 2900,
+    "custom_permalink": "site-migration-seo-kit",
+    "file": "site-migration-kit/dist/Site-Migration-SEO-Kit.zip",
+    "cover": "site-migration-kit/dist/cover.png",
+    "thumbnail": "site-migration-kit/dist/thumbnail.png",
+    "summary": "Keep your traffic through a redesign, replatform or domain move.",
+    "tags": ["site migration", "redirects", "301", "seo", "website redesign", "htaccess", "checklist"],
+    "description": "<p>Most traffic lost in a migration comes from a few avoidable mistakes: missing redirects, redirect chains, a leftover noindex. This kit catches them before launch.</p><h3>What you get</h3><ul><li><strong>URL Mapping workbook (.xlsx)</strong>: map every old URL to its new home. Live flags catch chains, duplicates, self-redirects and missing targets as you type, and Priority marks the URLs with traffic or backlinks.</li><li><strong>Redirect rule generator</strong>: ready-made lines for Apache (.htaccess), Nginx and Netlify / Cloudflare Pages, built from your mapping.</li><li><strong>validate_redirects.py</strong>: a small Python script (no installs) that finds chains and loops, flattens chains automatically and writes redirect files plus a CSV for Shopify and WordPress importers.</li><li><strong>46-step launch checklist</strong> across five phases, from planning to week 12.</li><li><strong>Monitoring log</strong> to track clicks against your baseline after launch.</li><li><strong>9-page guide (PDF)</strong>.</li></ul><h3>Good to know</h3><p>Built from Google's site move documentation and common practice as of December 2026. Use it for unlimited projects, including client work; please don't resell it.</p>"
+  },
+  {
+    "slug": "seo-template-bundle",
+    "name": "Complete SEO Template Bundle: Audit, Core Web Vitals, Schema and Migration Kits",
+    "price_cents": 5900,
+    "custom_permalink": "seo-template-bundle",
+    "file": "seo-template-bundle/dist/SEO-Template-Bundle.zip",
+    "cover": "seo-template-bundle/dist/cover.png",
+    "thumbnail": "seo-template-bundle/dist/thumbnail.png",
+    "summary": "All four kits in one download, for $37 less than buying them separately.",
+    "tags": ["seo", "seo templates", "bundle", "agency", "checklist", "schema markup", "core web vitals"],
+    "description": "<p>All four LK Tools SEO kits in one download, $59 instead of $96 separately.</p><ul><li><strong>SEO Audit Kit</strong>: 78-point checklist, scoring dashboard and client report template.</li><li><strong>Core Web Vitals Fix Playbook</strong>: decision trees, 17 fix recipes and a tracker.</li><li><strong>Schema Markup Starter Kit</strong>: 17 JSON-LD templates and a planner.</li><li><strong>Site Migration SEO Kit</strong>: URL mapping, redirect generator, validator script and launch checklist.</li></ul><p>Works in Excel, Google Sheets, Word / Google Docs and any PDF reader. Use for unlimited own and client projects; please don't resell the templates.</p>"
+  }
+]
