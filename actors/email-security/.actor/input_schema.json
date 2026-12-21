@@ -1,0 +1,11 @@
+{
+  "title": "Email security checker input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": { "title": "Domains", "type": "array", "editor": "stringList", "description": "Domains to check, one per line. URLs are fine; the domain is taken from them.", "prefill": ["apify.com", "github.com"] },
+    "extraDkimSelectors": { "title": "Extra DKIM selectors", "type": "array", "editor": "stringList", "description": "Optional. DKIM selectors to try on top of the 20 common ones." },
+    "maxConcurrency": { "title": "Parallel checks", "type": "integer", "default": 10, "minimum": 1, "maximum": 50, "description": "How many domains to check at once." }
+  },
+  "required": ["domains"]
+}

@@ -1,0 +1,9 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Email security output",
+  "description": "One row per domain plus a grade summary.",
+  "properties": {
+    "results": { "type": "string", "title": "Domains", "description": "Grade, provider, SPF, DMARC, DKIM, MTA-STS, BIMI and issues per domain.", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Summary (JSON)", "description": "How many domains got each grade.", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

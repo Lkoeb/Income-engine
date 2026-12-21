@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "name": "email-dns-security-checker",
+  "title": "Email Security Checker: SPF, DMARC, DKIM, MX (Bulk)",
+  "description": "Check SPF, DMARC, DKIM, MX, MTA-STS, TLS-RPT and BIMI for hundreds of domains at once. Get a grade, the email provider and plain-English issues for each domain.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Domains",
+          "transformation": { "fields": ["domain", "grade", "score", "mx.provider", "spf.policy", "dmarc.policy", "dkim.found", "mtaSts.present", "issueCount", "issues", "error"] },
+          "display": { "component": "table" }
+        }
+      }
+    }
+  }
+}
