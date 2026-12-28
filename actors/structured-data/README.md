@@ -1,4 +1,4 @@
-# Schema Markup Extractor and Rich Results Validator
+# Schema Markup Validator: Bulk JSON-LD & Rich Results Checker
 
 Check the structured data on hundreds of pages in one run. The actor pulls every schema.org item from JSON-LD and microdata, checks each one (including nested items such as offers, ratings and addresses) against the required and recommended properties Google documents for rich results, and tells you exactly what is missing.
 

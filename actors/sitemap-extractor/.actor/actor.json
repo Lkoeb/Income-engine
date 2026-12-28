@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "sitemap-url-extractor",
-  "title": "Sitemap URL Extractor",
-  "description": "Find a website's sitemaps through robots.txt and common locations, follow sitemap indexes and .gz files, and export every URL with lastmod, priority, images and videos.",
+  "title": "Sitemap URL Extractor: Export All Website URLs",
+  "description": "Extract every URL from any website's sitemaps. Finds sitemaps through robots.txt and common paths, follows sitemap indexes and .gz files, and returns each URL with lastmod, priority, images and videos.",
   "version": "0.1",
   "buildTag": "latest",
   "input": "./input_schema.json",

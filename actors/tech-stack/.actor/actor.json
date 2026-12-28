@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "website-tech-stack-detector",
-  "title": "Website Technology Stack Detector",
-  "description": "Find out which CMS, ecommerce platform, analytics, ad pixels, chat widgets, frameworks and hosting any list of websites uses. Great for lead generation and competitor research.",
+  "title": "Tech Stack Detector: Website CMS, Analytics & Ad Pixels",
+  "description": "Tech stack detector for lists of websites. Find the CMS, ecommerce platform, analytics, ad pixels, chat widgets, frameworks and hosting each site uses, with evidence. Useful for lead generation and competitor research.",
   "version": "0.1",
   "buildTag": "latest",
   "input": "./input_schema.json",

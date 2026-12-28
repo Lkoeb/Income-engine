@@ -1,4 +1,4 @@
-# Sitemap URL Extractor
+# Sitemap URL Extractor: Export All Website URLs
 
 Get every URL a website lists in its sitemaps, in one clean table. Give it a domain and it finds the sitemaps for you through robots.txt and the usual locations (including WordPress), follows sitemap indexes, opens .gz files, removes duplicates and exports each URL with its lastmod date, change frequency, priority, images, videos and news data.
 
