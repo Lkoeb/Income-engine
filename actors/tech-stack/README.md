@@ -1,4 +1,4 @@
-# Website Technology Stack Detector
+# Tech Stack Detector: Website CMS, Analytics & Ad Pixels
 
 Paste a list of websites and find out what each one is built with: CMS, ecommerce platform, analytics, advertising pixels, live chat, email marketing, payment providers, JavaScript frameworks, CDN and hosting. Each result shows the evidence it matched, and versions where the site reveals them.
 

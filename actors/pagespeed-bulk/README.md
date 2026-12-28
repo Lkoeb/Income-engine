@@ -1,4 +1,4 @@
-# Bulk PageSpeed and Core Web Vitals Checker
+# Bulk PageSpeed Insights: Lighthouse & Core Web Vitals Test
 
 Test hundreds of pages with Google PageSpeed Insights in one run. For every URL you get the Lighthouse scores, lab timings, real-user Core Web Vitals from the Chrome UX Report when Google has them, and the biggest fixes ranked by time saved.
 

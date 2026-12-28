@@ -1,4 +1,4 @@
-# Website SEO Audit and Broken Link Checker
+# SEO Audit Tool: Website Crawler & Broken Link Checker
 
 Crawl any website and get a clear SEO health report in minutes: an overall score, every broken link and where it appears, duplicate titles and descriptions, missing meta tags, heading problems, images without alt text, thin pages, slow pages and more.
 

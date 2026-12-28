@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "bulk-pagespeed-checker",
-  "title": "Bulk PageSpeed and Core Web Vitals Checker",
-  "description": "Check Google PageSpeed Insights scores and Core Web Vitals (LCP, INP, CLS) for hundreds of URLs at once, on mobile and desktop, with the top fixes for each page.",
+  "title": "Bulk PageSpeed Insights: Lighthouse & Core Web Vitals Test",
+  "description": "Bulk PageSpeed Insights checker for hundreds of URLs. Get Lighthouse scores and Core Web Vitals (LCP, INP, CLS) on mobile and desktop, with the top fixes for each page.",
   "version": "0.1",
   "buildTag": "latest",
   "input": "./input_schema.json",

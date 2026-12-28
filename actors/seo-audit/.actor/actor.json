@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "website-seo-audit",
-  "title": "Website SEO Audit and Broken Link Checker",
-  "description": "Crawl any website and get an SEO score, a clear HTML report, broken links, duplicate titles, missing meta tags, alt text, headings and more.",
+  "title": "SEO Audit Tool: Website Crawler & Broken Link Checker",
+  "description": "SEO audit tool that crawls any website and returns an SEO score, an HTML report, broken links with the page they're on, duplicate titles, missing meta tags, alt text and heading problems.",
   "version": "0.1",
   "buildTag": "latest",
   "input": "./input_schema.json",
